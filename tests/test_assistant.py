@@ -70,9 +70,7 @@ class TestGenerateResponse:
         assert response == "This is a test response"
         mock_openai_client.chat.completions.create.assert_called_once()
 
-    def test_generate_response_with_correct_parameters(
-        self, voice_assistant, mock_openai_client
-    ):
+    def test_generate_response_with_correct_parameters(self, voice_assistant, mock_openai_client):
         """Test that generate_response calls OpenAI with correct parameters."""
         voice_assistant.client = mock_openai_client
         voice_assistant.config.model = "gpt-4o"
@@ -98,9 +96,7 @@ class TestGenerateResponse:
         with pytest.raises(ValueError, match="Prompt must contain text"):
             voice_assistant.generate_response("   ")
 
-    def test_generate_response_no_choices_raises_error(
-        self, voice_assistant, mock_openai_client
-    ):
+    def test_generate_response_no_choices_raises_error(self, voice_assistant, mock_openai_client):
         """Test that response without choices raises RuntimeError."""
         voice_assistant.client = mock_openai_client
         mock_openai_client.chat.completions.create.return_value.choices = []
@@ -108,17 +104,13 @@ class TestGenerateResponse:
         with pytest.raises(RuntimeError, match="did not contain any choices"):
             voice_assistant.generate_response("Test")
 
-    def test_generate_response_empty_content_raises_error(
-        self, voice_assistant, mock_openai_client
-    ):
+    def test_generate_response_empty_content_raises_error(self, voice_assistant, mock_openai_client):
         """Test that response with empty content raises RuntimeError."""
         voice_assistant.client = mock_openai_client
 
         mock_message = Mock()
         mock_message.content = None
-        mock_openai_client.chat.completions.create.return_value.choices[0].message = (
-            mock_message
-        )
+        mock_openai_client.chat.completions.create.return_value.choices[0].message = mock_message
 
         with pytest.raises(RuntimeError, match="returned an empty response"):
             voice_assistant.generate_response("Test")
@@ -134,15 +126,11 @@ class TestRecognizeSpeech:
         result = voice_assistant._recognize_speech(mock_audio_data)
 
         assert result == "hello world"
-        voice_assistant.recognizer.recognize_google.assert_called_once_with(
-            mock_audio_data
-        )
+        voice_assistant.recognizer.recognize_google.assert_called_once_with(mock_audio_data)
 
     def test_recognize_speech_unknown_value(self, voice_assistant, mock_audio_data):
         """Test speech recognition with unintelligible audio."""
-        voice_assistant.recognizer.recognize_google = Mock(
-            side_effect=sr.UnknownValueError()
-        )
+        voice_assistant.recognizer.recognize_google = Mock(side_effect=sr.UnknownValueError())
 
         result = voice_assistant._recognize_speech(mock_audio_data)
 
@@ -150,9 +138,7 @@ class TestRecognizeSpeech:
 
     def test_recognize_speech_request_error(self, voice_assistant, mock_audio_data):
         """Test speech recognition with service error."""
-        voice_assistant.recognizer.recognize_google = Mock(
-            side_effect=sr.RequestError("Service unavailable")
-        )
+        voice_assistant.recognizer.recognize_google = Mock(side_effect=sr.RequestError("Service unavailable"))
 
         result = voice_assistant._recognize_speech(mock_audio_data)
 
@@ -174,9 +160,7 @@ class TestSpeakText:
     @patch("voice_assistant.assistant.pygame")
     @patch("voice_assistant.assistant.gTTS")
     @patch("voice_assistant.assistant.tempfile.NamedTemporaryFile")
-    def test_speak_text_success(
-        self, mock_temp, mock_gtts, mock_pygame, voice_assistant
-    ):
+    def test_speak_text_success(self, mock_temp, mock_gtts, mock_pygame, voice_assistant):
         """Test successful text-to-speech."""
         # Setup mocks
         mock_file = MagicMock()
@@ -218,9 +202,7 @@ class TestSpeakText:
     @patch("voice_assistant.assistant.pygame")
     @patch("voice_assistant.assistant.gTTS")
     @patch("voice_assistant.assistant.tempfile.NamedTemporaryFile")
-    def test_speak_text_pygame_error(
-        self, mock_temp, mock_gtts, mock_pygame, voice_assistant
-    ):
+    def test_speak_text_pygame_error(self, mock_temp, mock_gtts, mock_pygame, voice_assistant):
         """Test handling of pygame errors."""
         mock_file = MagicMock()
         mock_file.name = "/tmp/test.mp3"
@@ -246,6 +228,4 @@ class TestPrepareMincrophone:
 
         voice_assistant._prepare_microphone(mock_source)
 
-        voice_assistant.recognizer.adjust_for_ambient_noise.assert_called_once_with(
-            mock_source, duration=1.5
-        )
+        voice_assistant.recognizer.adjust_for_ambient_noise.assert_called_once_with(mock_source, duration=1.5)

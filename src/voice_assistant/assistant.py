@@ -44,9 +44,7 @@ class VoiceAssistant:
 
     def run(self, *, once: bool = False) -> None:
         """Start the main interaction loop."""
-        LOGGER.info(
-            "Starting voice assistant; waiting for keyword '%s'", self.config.keyword
-        )
+        LOGGER.info("Starting voice assistant; waiting for keyword '%s'", self.config.keyword)
         try:
             while True:
                 if not self._await_keyword():
@@ -104,10 +102,7 @@ class VoiceAssistant:
 
         transcription = self._recognize_speech(audio)
         LOGGER.debug("Wake-word transcription: %s", transcription)
-        return bool(
-            transcription
-            and transcription.lower().strip() == self.config.keyword.lower()
-        )
+        return bool(transcription and transcription.lower().strip() == self.config.keyword.lower())
 
     def _capture_question(self) -> str | None:
         """Record and transcribe the user's question."""
@@ -130,9 +125,7 @@ class VoiceAssistant:
 
     def _prepare_microphone(self, source: sr.AudioSource) -> None:
         """Calibrate for background noise before recording."""
-        self.recognizer.adjust_for_ambient_noise(
-            source, duration=self.config.ambient_noise_duration
-        )
+        self.recognizer.adjust_for_ambient_noise(source, duration=self.config.ambient_noise_duration)
 
     def _recognize_speech(self, audio: sr.AudioData) -> str | None:
         """Transcribe recorded audio with Google's speech recognition service."""
@@ -178,9 +171,7 @@ class VoiceAssistant:
             LOGGER.debug("Skipping empty response")
             return
 
-        with tempfile.NamedTemporaryFile(
-            prefix="assistant_", suffix=".mp3", delete=False
-        ) as temp_file:
+        with tempfile.NamedTemporaryFile(prefix="assistant_", suffix=".mp3", delete=False) as temp_file:
             temp_path = Path(temp_file.name)
 
         try:
