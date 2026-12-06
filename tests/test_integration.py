@@ -12,9 +12,7 @@ class TestVoiceAssistantIntegration:
     """Integration tests for complete workflows."""
 
     @patch("voice_assistant.assistant.sr.Microphone")
-    def test_await_keyword_detected(
-        self, mock_mic_class, voice_assistant, mock_audio_data
-    ):
+    def test_await_keyword_detected(self, mock_mic_class, voice_assistant, mock_audio_data):
         """Test wake word detection workflow."""
         # Setup
         mock_mic = MagicMock()
@@ -35,9 +33,7 @@ class TestVoiceAssistantIntegration:
         voice_assistant.recognizer.listen.assert_called_once()
 
     @patch("voice_assistant.assistant.sr.Microphone")
-    def test_await_keyword_not_detected(
-        self, mock_mic_class, voice_assistant, mock_audio_data
-    ):
+    def test_await_keyword_not_detected(self, mock_mic_class, voice_assistant, mock_audio_data):
         """Test wake word not detected."""
         # Setup
         mock_mic = MagicMock()
@@ -74,9 +70,7 @@ class TestVoiceAssistantIntegration:
         assert result is False
 
     @patch("voice_assistant.assistant.sr.Microphone")
-    def test_capture_question_success(
-        self, mock_mic_class, voice_assistant, mock_audio_data
-    ):
+    def test_capture_question_success(self, mock_mic_class, voice_assistant, mock_audio_data):
         """Test successful question capture."""
         # Setup
         mock_mic = MagicMock()
@@ -85,9 +79,7 @@ class TestVoiceAssistantIntegration:
         mock_mic_class.return_value = mock_mic
 
         voice_assistant.recognizer.listen = Mock(return_value=mock_audio_data)
-        voice_assistant.recognizer.recognize_google = Mock(
-            return_value="What is the weather?"
-        )
+        voice_assistant.recognizer.recognize_google = Mock(return_value="What is the weather?")
         voice_assistant.recognizer.adjust_for_ambient_noise = Mock()
 
         # Execute

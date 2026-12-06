@@ -25,9 +25,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         dest="api_key",
         help="OpenAI API key. Falls back to OPENAI_API_KEY environment variable",
     )
-    parser.add_argument(
-        "--model", default="gpt-3.5-turbo", help="Chat model to request from OpenAI"
-    )
+    parser.add_argument("--model", default="gpt-3.5-turbo", help="Chat model to request from OpenAI")
     parser.add_argument(
         "--temperature",
         type=float,
@@ -64,9 +62,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=0.8,
         help="Seconds of silence that will mark the end of a phrase",
     )
-    parser.add_argument(
-        "--once", action="store_true", help="Exit after answering a single question"
-    )
+    parser.add_argument("--once", action="store_true", help="Exit after answering a single question")
     parser.add_argument(
         "--log-level",
         default="INFO",

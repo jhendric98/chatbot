@@ -1,6 +1,6 @@
 # Voice Assistant Training Demo
 
-[![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
@@ -132,7 +132,7 @@ uv run voice-assistant
 
 Before you begin, ensure you have the following:
 
-- **Python 3.9 or newer** - [Download Python](https://www.python.org/downloads/) (or let `uv` manage it for you!)
+- **Python 3.10 or newer** - [Download Python](https://www.python.org/downloads/) (or let `uv` manage it for you!)
 - **Working microphone** - Connected to the machine running the demo
 - **OpenAI API key** - [Get your API key](https://platform.openai.com/api-keys) with access to the selected chat model
 - **PortAudio libraries** - Required by `PyAudio` for audio input/output
